@@ -31,3 +31,9 @@ function leak(x, B, low, db, noise) {
   const k = rms(x) / Math.max(rms(y), 1e-9); return y.map(v => v * k);
 }
 if (typeof module !== 'undefined') module.exports.leak = leak;
+// 말의 평균 빛깔을 가진 잡음. col은 0~8kHz의 크기 513칸. 역푸리에로 만든 짧은 거름으로 흰 잡음을 물들인다
+function hiss(n, col) {
+  const N = 1024, H = 256, h = Float64Array.from({ length: 2 * H + 1 }, (_, i) => { let s = 0; for (let k = 0; k <= N / 2; k++) s += col[k] * Math.cos(2 * Math.PI * k * (i - H) / N) * (k && k < N / 2 ? 2 : 1); return s / N * (.5 + .5 * Math.cos(Math.PI * (i - H) / H)); }), w = vocode.noise(n + 2 * H), y = new Float64Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j <= 2 * H; j++) s += h[j] * w[i + j]; y[i] = s; } const r = rms(y); return y.map(v => v / r);
+}
+if (typeof module !== 'undefined') module.exports.hiss = hiss;
