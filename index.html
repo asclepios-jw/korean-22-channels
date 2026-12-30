@@ -12,6 +12,7 @@
   <canvas id="ear" role="img" aria-label="달팽이관에 놓인 전극과, 채널마다 시간에 따라 커지고 작아지는 소리"></canvas>
   <div id="ctl"><button type="button" id="play">듣기</button><div id="ch" role="group" aria-label="줄의 수"></div></div>
   <div id="sent" role="group" aria-label="문장 고르기"></div>
+  <div id="mine"><button type="button" id="rec">내 목소리 녹음</button><label class="file">소리 파일 고르기<input type="file" id="pickf" accept="audio/*"></label><span id="rm" aria-live="polite">10초까지. 이 화면에서만 쓰고 어디에도 보내지 않습니다.</span></div>
   <div id="text"><p id="true"></p><p id="heard"></p><button type="button" id="open" aria-pressed="false">무슨 말인지 보기</button></div>
 </main>
 <section id="err"><h2 id="eh"></h2><div id="bars"></div><p>열 사람의 문장 200개를 줄 수마다 바꾸어 받아쓰기 AI(Whisper large-v3)에게 들려주고, 틀린 글자의 비율을 셌습니다. AI는 앞뒤 말로 낱말을 짐작하므로 사람의 귀와 다릅니다. 소리에 말의 정보가 얼마나 남았는지로만 읽어 주십시오.</p></section>
