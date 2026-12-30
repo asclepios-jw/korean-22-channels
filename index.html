@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>스물두 줄로 듣는 한국어</h1><p id="say" aria-live="polite"></p></header>
+<header><h1>스물두 줄로 듣는 한국어</h1><p id="say" aria-live="polite"></p><p id="lead">인공와우는 소리를 높이에 따라 몇 줄로 나누고, 줄마다 크기의 변화만 전극으로 보냅니다. 줄이 몇 개면 한국어가 들리는지 들어 보십시오. 스물두 줄이 가장 많습니다.</p></header>
 <main>
   <canvas id="ear" role="img" aria-label="달팽이관에 놓인 전극과, 채널마다 시간에 따라 커지고 작아지는 소리"></canvas>
   <div id="ctl"><button type="button" id="play">듣기</button><div id="ch" role="group" aria-label="줄의 수"></div></div>
@@ -15,6 +15,7 @@
   <div id="mine"><button type="button" id="rec">내 목소리 녹음</button><label class="file">소리 파일 고르기<input type="file" id="pickf" accept="audio/*"></label><span id="rm" aria-live="polite">10초까지. 이 화면에서만 쓰고 어디에도 보내지 않습니다.</span></div>
   <div id="text"><p id="true"></p><p id="heard"></p><button type="button" id="open" aria-pressed="false">무슨 말인지 보기</button></div>
 </main>
+<nav aria-label="바로 가기"><a href="#cons">첫소리</a><a href="#parts">모음과 받침</a><a href="#loud">시끄러운 곳</a><a href="#leak">전기 번짐</a><a href="#tone">높낮이</a><a href="#test">내 귀로 풀기</a></nav>
 <section id="err"><h2 id="eh"></h2><div id="bars"></div><p>열 사람의 문장 200개를 줄 수마다 바꾸어 받아쓰기 AI(Whisper large-v3)에게 들려주고, 틀린 글자의 비율을 셌습니다. AI는 앞뒤 말로 낱말을 짐작하므로 사람의 귀와 다릅니다. 소리에 말의 정보가 얼마나 남았는지로만 읽어 주십시오.</p></section>
 <section id="cons"><h2 id="ch2"></h2><div id="frame" role="group" aria-label="말의 틀"></div><div id="syl" role="group" aria-label="첫소리만 다른 말. 누르면 지금 고른 줄 수로 들린다"></div><p id="cs" aria-live="polite"></p><canvas id="mat" role="img" aria-label="첫소리 열아홉의 혼동표"></canvas><p id="mn"></p></section>
 <section id="parts"><h2>모음이 먼저 들리고 첫소리가 가장 늦습니다</h2><p>모음이나 받침만 다른 말 252개를 같은 방법으로 들려주었습니다. 찍어서 맞힐 확률이 서로 달라 그만큼을 덜어 낸 정답률입니다.</p><div id="pg"></div><div id="pn" class="lv" role="group" aria-label="줄의 수"></div><div id="pc"></div><p id="pt" aria-live="polite"></p></section>
