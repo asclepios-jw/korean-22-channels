@@ -24,3 +24,10 @@ function fill(x, B, low, low20, c0) {
   const k = rms(x) / Math.max(rms(y), 1e-9); return y.map(a => a * k);
 }
 if (typeof module !== 'undefined') Object.assign(module.exports, { buzz, fill });
+// 전기가 옆 줄로 번질 때(src/spread.py와 같은 셈): 줄마다의 포락선을 거리 1mm마다 db씩 약해지게 이웃과 섞는다. edge는 줄의 경계(Hz)
+function leak(x, B, low, db, noise) {
+  const n = x.length, N = B.length, q = f => Math.log10(f / 165.4 + 1) / 2.1, a = q(70), b = q(7900), ed = Array.from({ length: N + 1 }, (_, i) => 165.4 * (10 ** (2.1 * (a + (b - a) * i / N)) - 1)), pos = B.map((_, i) => 35 * q(Math.sqrt(ed[i] * ed[i + 1]))), w = noise || vocode.noise(n), X = B.map(S => filt(S, x)), E = X.map(v => filt(low, v.map(Math.abs)).map(u => Math.max(u, 0))), y = new Float64Array(n);
+  B.forEach((S, i) => { const s = new Float64Array(n); E.forEach((e, j) => { const g = 10 ** (-db * Math.abs(pos[i] - pos[j]) / 20); if (g > 1e-9) for (let t = 0; t < n; t++) s[t] += e[t] * g; }); const c = filt(S, w), r = rms(c), z = filt(S, s.map((v, t) => v * c[t] / r)), k = rms(X[i]) * rms(s) / Math.max(rms(E[i]), 1e-9) / Math.max(rms(z), 1e-9); for (let t = 0; t < n; t++) y[t] += z[t] * k; });
+  const k = rms(x) / Math.max(rms(y), 1e-9); return y.map(v => v * k);
+}
+if (typeof module !== 'undefined') module.exports.leak = leak;
