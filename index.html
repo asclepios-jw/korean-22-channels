@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스물두 줄로 듣는 한국어</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>스물두 줄로 듣는 한국어</h1><p id="say" aria-live="polite"></p></header>
+<main>
+  <canvas id="ear" role="img" aria-label="달팽이관에 놓인 전극과, 채널마다 시간에 따라 커지고 작아지는 소리"></canvas>
+  <div id="ctl"><button type="button" id="play">듣기</button><div id="ch" role="group" aria-label="줄의 수"></div></div>
+  <div id="sent" role="group" aria-label="문장 고르기"></div>
+  <div id="text"><p id="true"></p><p id="heard"></p><button type="button" id="open" aria-pressed="false">무슨 말인지 보기</button></div>
+</main>
+<section id="err"><h2 id="eh"></h2><div id="bars"></div><p>열 사람의 문장 200개를 줄 수마다 바꾸어 받아쓰기 AI(Whisper large-v3)에게 들려주고, 틀린 글자의 비율을 셌습니다. AI는 앞뒤 말로 낱말을 짐작하므로 사람의 귀와 다릅니다. 소리에 말의 정보가 얼마나 남았는지로만 읽어 주십시오.</p></section>
+<section id="cons"><h2 id="ch2"></h2><div id="frame" role="group" aria-label="말의 틀"></div><div id="syl" role="group" aria-label="첫소리만 다른 말. 누르면 지금 고른 줄 수로 들린다"></div><p id="cs" aria-live="polite"></p><canvas id="mat" role="img" aria-label="첫소리 열아홉의 혼동표"></canvas><p id="mn"></p></section>
+<footer><h2>인공와우는 어떻게 들리나요</h2>
+  <p>인공와우는 잘 듣지 못하는 사람의 달팽이관에 전극을 넣어 신경을 바로 자극하는 장치입니다. 소리를 높이에 따라 몇 줄로 나누고, 줄마다 크기의 변화만 전극으로 보냅니다. 이 페이지는 그 과정을 흉내 내, 줄마다 남은 크기의 변화를 같은 높이의 잡음에 입혔습니다.</p>
+  <ul id="notes"></ul>
+  <p>말소리: <a href="https://www.openslr.org/40/">Zeroth-Korean</a> (Zeroth Project), <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>. 받아쓰기 AI를 청취자로 쓴 앞선 연구: <a href="https://www.biorxiv.org/content/10.1101/2023.05.23.541843">bioRxiv 2023.05.23.541843</a></p></footer>
+<script src="data.js"></script><script src="vocode.js"></script><script src="app.js"></script>
+</body>
+</html>
