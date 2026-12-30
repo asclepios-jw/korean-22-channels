@@ -16,10 +16,11 @@
 </main>
 <section id="err"><h2 id="eh"></h2><div id="bars"></div><p>열 사람의 문장 200개를 줄 수마다 바꾸어 받아쓰기 AI(Whisper large-v3)에게 들려주고, 틀린 글자의 비율을 셌습니다. AI는 앞뒤 말로 낱말을 짐작하므로 사람의 귀와 다릅니다. 소리에 말의 정보가 얼마나 남았는지로만 읽어 주십시오.</p></section>
 <section id="cons"><h2 id="ch2"></h2><div id="frame" role="group" aria-label="말의 틀"></div><div id="syl" role="group" aria-label="첫소리만 다른 말. 누르면 지금 고른 줄 수로 들린다"></div><p id="cs" aria-live="polite"></p><canvas id="mat" role="img" aria-label="첫소리 열아홉의 혼동표"></canvas><p id="mn"></p></section>
+<section id="tone"><h2>목소리의 높낮이를 돌려주면 예사소리가 돌아옵니다</h2><p>여섯 줄에서 ㄱ, ㄷ, ㅂ, ㅈ은 절반 가까이 ㅋ, ㅌ, ㅍ, ㅊ으로 들립니다. 줄마다 크기의 변화는 그대로 두고, 채우는 소리만 바꾸어 보았습니다.</p><div id="tw" role="group" aria-label="예사소리로 시작하는 말"></div><div id="tn" role="group" aria-label="줄의 수"></div><div id="tt"></div><p id="ts" aria-live="polite"></p><p>울리는 소리로 바꾸기만 해서는 거의 나아지지 않았고, 원래 높낮이를 따르게 하자 돌아왔습니다. 서울말의 예사소리와 거센소리를 높낮이가 가른다는 말과 맞습니다. 인공와우도 높낮이를 잘 전하지 못하므로 비슷한 어려움이 있을 수 있으나, 쓰는 사람에게 확인한 것은 아닙니다.</p></section>
 <footer><h2>인공와우는 어떻게 들리나요</h2>
   <p>인공와우는 잘 듣지 못하는 사람의 달팽이관에 전극을 넣어 신경을 바로 자극하는 장치입니다. 소리를 높이에 따라 몇 줄로 나누고, 줄마다 크기의 변화만 전극으로 보냅니다. 이 페이지는 그 과정을 흉내 내, 줄마다 남은 크기의 변화를 같은 높이의 잡음에 입혔습니다.</p>
   <ul id="notes"></ul>
   <p>말소리: <a href="https://www.openslr.org/40/">Zeroth-Korean</a> (Zeroth Project), <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>. 받아쓰기 AI를 청취자로 쓴 앞선 연구: <a href="https://www.biorxiv.org/content/10.1101/2023.05.23.541843">bioRxiv 2023.05.23.541843</a></p></footer>
-<script src="data.js"></script><script src="vocode.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="pitch.js"></script><script src="vocode.js"></script><script src="app.js"></script>
 </body>
 </html>

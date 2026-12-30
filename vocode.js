@@ -8,8 +8,19 @@ function filt(S, x) {
 const rms = x => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i]; return Math.sqrt(s / x.length); };
 // 돌려주는 값: y 바뀐 소리, env 채널마다의 포락선. noise를 주지 않으면 씨앗을 고정한 잡음을 만든다
 function vocode(x, B, low, noise) {
-  const n = x.length, w = noise || (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; return Float64Array.from({ length: n }, () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r())); })(), y = new Float64Array(n), env = [];
+  const n = x.length, w = noise || vocode.noise(n), y = new Float64Array(n), env = [];
   for (const S of B) { const b = filt(S, x), e = filt(low, b.map(Math.abs)).map(v => Math.max(v, 0)), c = filt(S, w), g = rms(c), z = filt(S, e.map((v, i) => v * c[i] / g)), k = rms(b) / Math.max(rms(z), 1e-9); for (let i = 0; i < n; i++) y[i] += z[i] * k; env.push(e); }
   const k = rms(x) / Math.max(rms(y), 1e-9); for (let i = 0; i < n; i++) y[i] *= k; return { y, env };
 }
+vocode.noise = n => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; return Float64Array.from({ length: n }, () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r())); };
 if (typeof module !== 'undefined') module.exports = { filt, vocode, rms };
+// 울림으로 채우기(src/pitch.py와 같은 셈). f 표본마다의 높낮이(Hz), v 울리는 곳(1/0). 울리는 곳은 배음을 같은 크기로 쌓고, 나머지는 잡음
+function buzz(f, v, w) {
+  const n = f.length, y = new Float64Array(n), g = new Float64Array(n); let ph = 0, e = 0, m = 0; for (let i = 0; i < n; i++) { ph += 2 * Math.PI * f[i] / 16000; const H = Math.ceil(7900 / f[i]) - 1; for (let h = 1; h <= H; h++) y[i] += Math.cos(h * ph); if (v[i]) { e += y[i] * y[i]; m++; } }
+  const k = m ? Math.max(Math.sqrt(e / m), 1e-9) : 1; let s = 0; for (let i = 0; i < 39; i++) s += v[i] || 0; for (let i = 0; i < n; i++) { s += (v[i + 39] || 0) - (v[i - 41] || 0); g[i] = s / 80; } return y.map((a, i) => a / k * g[i] + w[i] * (1 - g[i]));
+}
+function fill(x, B, low, low20, c0) {
+  const n = x.length, y = new Float64Array(n); for (const S of B) { const e = filt(low, filt(S, x).map(Math.abs)).map(v => Math.max(v, 0)), c = filt(S, c0), p = c.map(a => a * a), fl = 1e-4 * p.reduce((a, b) => a + b, 0) / n, r = filt(low20, p), z = filt(S, e.map((a, i) => a * c[i] / Math.sqrt(Math.max(r[i], fl)))), k = rms(filt(S, x)) / Math.max(rms(z), 1e-9); for (let i = 0; i < n; i++) y[i] += z[i] * k; }
+  const k = rms(x) / Math.max(rms(y), 1e-9); return y.map(a => a * k);
+}
+if (typeof module !== 'undefined') Object.assign(module.exports, { buzz, fill });
